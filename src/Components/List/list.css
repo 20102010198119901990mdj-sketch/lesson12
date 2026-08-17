@@ -1,0 +1,226 @@
+.list {
+    background-color: #fff;
+    margin-top: 20px;
+    padding: 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s ease;
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.list-item:hover {
+    background-color: #f9f9f9;
+}
+
+/* Completed task styling */
+.list-item.completed {
+    opacity: 0.7;
+    background-color: #f0f0f0;
+}
+
+.list-item.completed .list-item-text {
+    text-decoration: line-through;
+    color: #999;
+}
+
+/* Important task styling */
+.list-item.important {
+    background-color: #fffde7;
+    border-left: 4px solid #ffd700;
+}
+
+.list-item.important .list-item-text {
+    color: #f57f17;
+    font-weight: 600;
+}
+
+/* Completed + Important */
+.list-item.completed.important {
+    background-color: #fff9e6;
+}
+
+.list-item-text {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    flex: 1;
+}
+
+.list-item-btns {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Base button styles */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Active state for buttons */
+.btn.active {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.btn-important.active {
+    background-color: #ffed4e;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.btn-completed.active {
+    background-color: #66bb6a;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+/* Important button */
+.btn-important {
+    background-color: #ffd700;
+    color: #333;
+    border: 2px solid #ffc700;
+}
+
+.btn-important:hover {
+    background-color: #ffed4e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(255, 215, 0, 0.3);
+}
+
+.btn-important:active {
+    transform: translateY(0);
+}
+
+/* Completed button */
+.btn-completed {
+    background-color: #4caf50;
+    color: white;
+    border: 2px solid #45a049;
+}
+
+.btn-completed:hover {
+    background-color: #5bc860;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+.btn-completed:active {
+    transform: translateY(0);
+}
+
+/* Edit button */
+.btn-edit {
+    background-color: #2196f3;
+    color: white;
+    border: 2px solid #0b7dda;
+}
+
+.btn-edit:hover {
+    background-color: #42a5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+}
+
+.btn-edit:active {
+    transform: translateY(0);
+}
+
+/* Delete button */
+.btn-delete {
+    background-color: #2196f3;
+    color: white;
+    border: 2px solid #0b7dda;
+}
+
+.btn-delete:hover {
+    background-color: #42a5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+}
+
+.btn-delete:active {
+    transform: translateY(0);
+}
+
+/* Permanent delete button */
+.btn-permanent-delete {
+    background-color: #f44336;
+    color: white;
+    border: 2px solid #da190b;
+}
+
+.btn-permanent-delete:hover {
+    background-color: #f55a4e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(244, 67, 54, 0.3);
+}
+
+.btn-permanent-delete:active {
+    transform: translateY(0);
+}
+
+/* Empty state */
+.list-empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    color: #999;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.list-empty p {
+    margin: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .list-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .list-item-text {
+        width: 100%;
+    }
+
+    .list-item-btns {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        flex: 1;
+        min-width: 80px;
+        justify-content: center;
+    }
+}
